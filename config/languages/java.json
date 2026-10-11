@@ -1,0 +1,19 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.autobuild.enabled": true,
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.inlayHints.parameterNames.enabled": "literals",
+  "java.referencesCodeLens.enabled": true,
+  "java.import.maven.enabled": true,
+  "java.import.gradle.enabled": true,
+  "java.saveActions.organizeImports": true,
+  "java.format.enabled": true,
+  "java.format.settings.url": "${workspaceFolder}/config/eclipse-formatter.xml",
+  "java.format.settings.profile": "Polyglot",
+  "java.debug.settings.hotCodeReplace": "auto",
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.tabSize": 4,
+    "editor.codeActionsOnSave": {"source.organizeImports": "explicit"}
+  }
+}

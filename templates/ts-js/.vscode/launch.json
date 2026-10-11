@@ -1,0 +1,79 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "TS/JS: debug app",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/main.js",
+      "cwd": "${workspaceFolder}",
+      "outFiles": [
+        "${workspaceFolder}/build/**/*.js"
+      ],
+      "sourceMaps": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "preLaunchTask": "TS/JS: build",
+      "console": "integratedTerminal",
+      "env": {
+        "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
+        "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
+        "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
+        "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
+        "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
+        "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
+        "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
+        "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+      }
+    },
+    {
+      "name": "TS/JS: debug current Vitest file",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/node_modules/vitest/vitest.mjs",
+      "args": [
+        "run",
+        "${relativeFile}",
+        "--no-file-parallelism"
+      ],
+      "cwd": "${workspaceFolder}",
+      "autoAttachChildProcesses": true,
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
+        "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
+        "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
+        "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
+        "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
+        "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
+        "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
+        "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+      }
+    },
+    {
+      "name": "JS: debug current file",
+      "type": "node",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${workspaceFolder}",
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
+      "console": "integratedTerminal",
+      "env": {
+        "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
+        "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
+        "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
+        "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
+        "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
+        "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
+        "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
+        "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+      }
+    }
+  ]
+}

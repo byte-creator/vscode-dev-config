@@ -1,0 +1,217 @@
+{
+  "editor.fontFamily": "'JetBrains Mono', Menlo, Monaco, monospace",
+  "editor.fontLigatures": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": true,
+  "editor.rulers": [
+    100
+  ],
+  "editor.minimap.enabled": false,
+  "editor.stickyScroll.enabled": true,
+  "editor.guides.bracketPairs": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.linkedEditing": true,
+  "editor.semanticHighlighting.enabled": true,
+  "editor.inlayHints.enabled": "onUnlessPressed",
+  "editor.parameterHints.enabled": true,
+  "editor.suggestSelection": "recentlyUsedByPrefix",
+  "editor.acceptSuggestionOnEnter": "smart",
+  "editor.suggest.snippetsPreventQuickSuggestions": false,
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "off",
+    "strings": "on"
+  },
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit"
+  },
+  "files.autoSave": "off",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "search.exclude": {
+    "**/.local": true,
+    "**/.venv": true,
+    "**/node_modules": true,
+    "**/build": true,
+    "**/target": true,
+    "**/coverage": true,
+    "**/.mvn/repository": true
+  },
+  "files.watcherExclude": {
+    "**/.local/**": true,
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/target/**": true,
+    "**/build/**": true,
+    "**/.mvn/repository/**": true
+  },
+  "breadcrumbs.enabled": true,
+  "debug.inlineValues": "on",
+  "debug.showBreakpointsInOverviewRuler": true,
+  "testing.automaticallyOpenTestResults": "openOnTestFailure",
+  "testing.followRunningTest": true,
+  "git.autofetch": true,
+  "git.enableSmartCommit": false,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "go.toolsManagement.autoUpdate": false,
+  "[json]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.tabSize": 2
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features",
+    "editor.tabSize": 2
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.formatOnSave": false
+  },
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.ctest.testExplorerIntegrationEnabled": true,
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer",
+    "editor.tabSize": 4
+  },
+  "go.formatTool": "goimports",
+  "go.lintOnSave": "off",
+  "go.testFlags": [
+    "-race"
+  ],
+  "gopls": {
+    "gofumpt": true,
+    "staticcheck": true,
+    "analyses": {
+      "unusedparams": true
+    },
+    "hints": {
+      "assignVariableTypes": true,
+      "compositeLiteralFields": true,
+      "constantValues": true,
+      "parameterNames": true,
+      "rangeVariableTypes": true
+    }
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.insertSpaces": false,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "typescript.preferences.importModuleSpecifier": "relative",
+  "javascript.preferences.importModuleSpecifier": "relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "typescript.suggest.completeFunctionCalls": true,
+  "typescript.inlayHints.parameterNames.enabled": "literals",
+  "typescript.inlayHints.variableTypes.enabled": true,
+  "javascript.inlayHints.parameterNames.enabled": "literals",
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact"
+  ],
+  "eslint.useFlatConfig": true,
+  "eslint.workingDirectories": [
+    {
+      "mode": "auto"
+    }
+  ],
+  "prettier.requireConfig": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit",
+      "source.organizeImports": "explicit"
+    }
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2
+  },
+  "python.defaultInterpreterPath": "/Users/freeforge/Documents/vscode-dev-config/templates/python/.venv/bin/python",
+  "python.analysis.typeCheckingMode": "strict",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.inlayHints.functionReturnTypes": true,
+  "python.analysis.inlayHints.variableTypes": true,
+  "python.analysis.extraPaths": [
+    "/Users/freeforge/Documents/vscode-dev-config/templates/python/src"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.unittestEnabled": false,
+  "python.testing.pytestArgs": [
+    "tests"
+  ],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.tabSize": 4,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "[java]": {
+    "editor.defaultFormatter": "redhat.java",
+    "editor.tabSize": 4,
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    }
+  },
+  "clangd.path": "/opt/homebrew/opt/llvm/bin/clangd",
+  "go.alternateTools": {
+    "gopls": "/Users/freeforge/Documents/vscode-dev-config/.local/bin/gopls",
+    "dlv": "/Users/freeforge/Documents/vscode-dev-config/.local/bin/dlv",
+    "goimports": "/Users/freeforge/Documents/vscode-dev-config/.local/bin/goimports",
+    "staticcheck": "/Users/freeforge/Documents/vscode-dev-config/.local/bin/staticcheck"
+  },
+  "java.jdt.ls.java.home": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-21",
+      "path": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home",
+      "default": true
+    }
+  ],
+  "go.toolsEnvVars": {
+    "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
+    "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
+    "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck"
+  },
+  "cmake.cmakePath": "/opt/homebrew/bin/cmake",
+  "cmake.environment": {
+    "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
+    "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
+    "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
+    "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
+    "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
+    "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
+    "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
+    "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+  },
+  "lldb.cargo": "/Users/freeforge/.cargo/bin/cargo"
+}

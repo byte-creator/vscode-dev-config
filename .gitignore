@@ -1,0 +1,14 @@
+.local/
+**/.venv/
+**/node_modules/
+**/build/
+**/target/
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.coverage
+**/coverage/
+**/*.egg-info/
+**/htmlcov/
+**/.mvn/repository/
+.DS_Store

@@ -1,0 +1,17 @@
+[
+  {"key": "cmd+shift+a", "command": "workbench.action.showCommands"},
+  {"key": "alt+enter", "command": "editor.action.quickFix", "when": "editorTextFocus && !editorReadonly"},
+  {"key": "shift+f6", "command": "editor.action.rename", "when": "editorTextFocus && editorHasRenameProvider"},
+  {"key": "alt+f7", "command": "editor.action.referenceSearch.trigger", "when": "editorTextFocus && editorHasReferenceProvider"},
+  {"key": "cmd+b", "command": "editor.action.revealDefinition", "when": "editorTextFocus && editorHasDefinitionProvider"},
+  {"key": "cmd+alt+b", "command": "editor.action.goToImplementation", "when": "editorTextFocus && editorHasImplementationProvider"},
+  {"key": "cmd+f12", "command": "workbench.action.gotoSymbol", "when": "editorTextFocus"},
+  {"key": "cmd+alt+l", "command": "editor.action.formatDocument", "when": "editorTextFocus && !editorReadonly"},
+  {"key": "ctrl+alt+o", "command": "editor.action.organizeImports", "when": "editorTextFocus && !editorReadonly"},
+  {"key": "cmd+alt+left", "command": "workbench.action.navigateBack"},
+  {"key": "cmd+alt+right", "command": "workbench.action.navigateForward"},
+  {"key": "cmd+e", "command": "workbench.action.openRecent"},
+  {"key": "cmd+shift+f", "command": "workbench.action.findInFiles"},
+  {"key": "cmd+shift+f10", "command": "testing.runAtCursor", "when": "editorTextFocus"},
+  {"key": "cmd+shift+f9", "command": "testing.debugAtCursor", "when": "editorTextFocus"}
+]

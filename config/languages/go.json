@@ -1,0 +1,24 @@
+{
+  "go.useLanguageServer": true,
+  "go.formatTool": "goimports",
+  "go.lintOnSave": "off",
+  "go.testFlags": ["-race"],
+  "go.coverOnSingleTest": true,
+  "gopls": {
+    "gofumpt": true,
+    "staticcheck": true,
+    "analyses": {"unusedparams": true},
+    "hints": {
+      "assignVariableTypes": true,
+      "compositeLiteralFields": true,
+      "constantValues": true,
+      "parameterNames": true,
+      "rangeVariableTypes": true
+    }
+  },
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.insertSpaces": false,
+    "editor.codeActionsOnSave": {"source.organizeImports": "explicit"}
+  }
+}

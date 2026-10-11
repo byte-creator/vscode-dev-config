@@ -1,0 +1,15 @@
+{
+  "cmake.useCMakePresets": "always",
+  "cmake.configureOnOpen": true,
+  "cmake.ctest.testExplorerIntegrationEnabled": true,
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--header-insertion=iwyu",
+    "--compile-commands-dir=${workspaceFolder}/build/debug",
+    "--query-driver=/usr/bin/clang,/usr/bin/clang++,/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang*"
+  ],
+  "[c]": {"editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"},
+  "[cpp]": {"editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"}
+}
