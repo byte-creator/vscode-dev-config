@@ -1,130 +1,92 @@
 # VS Code 多语言开发配置
 
-这个目录将 C/C++、Rust、Go、TypeScript/JavaScript、Python 和 Java 组织成一个可以直接运行的多根工作区。目标是补齐接近 JetBrains 日常开发的能力：语义补全、跳转与重命名、参数提示、代码检查、格式化、构建任务、断点调试和测试。
+**简体中文** · [English](README.en.md)
 
-自动安装脚本以当前 macOS Apple Silicon 环境为目标。工作区不修改原有 VS Code 用户设置、主题和快捷键。扩展安装到当前 VS Code 配置；LLVM、JDK 和 Maven 安装到 Homebrew。Go 工具、公共缓存、验收记录放在本目录的 `.local/`；项目依赖分别保存在模板的 `node_modules`、`.venv` 和 `.mvn/repository` 中。Java 的 Spotless 还会使用用户目录下的 `.m2` 下载格式化组件。
+同一个 VS Code 多根工作区包含 C/C++、Rust、Go、TypeScript/JavaScript、Python 和 Java 六个可运行模板。每个模板都提供格式化、静态检查、构建、调试和测试配置，也可以单独复制使用。
 
-## 打开
+## 先决条件
+
+三端都需要 VS Code、Python 3.10+（运行脚本）、Rustup 的稳定工具链、当前稳定版 Go、Node.js 22+ 和 uv。Python 模板通过 `.python-version` 使用 Python 3.12，uv 可以在首次同步时下载它。
+
+| 平台 | 系统工具 |
+| --- | --- |
+| macOS | 安装 Xcode Command Line Tools（`xcode-select --install`），然后在终端配置 Homebrew。安装脚本会通过 Homebrew 补齐 LLVM、JDK 21、Maven、CMake 和 Ninja。 |
+| Linux | Ubuntu 24.04 和 Debian 13 可通过 APT 补齐 C/C++ 工具链、LLVM、CMake、Ninja、JDK 21 和 Maven。其他发行版用各自的包管理器准备这些工具，并确保 `clang`、`clangd`、`clang-format`、`clang-tidy`、`cmake`、`ninja`、`javac`、`mvn` 在 `PATH`。 |
+| Windows | 原生 PowerShell 即可运行脚本。安装 WinGet 和 Maven 3.9，并将 Maven 的 `bin` 加入 `PATH`。WinGet 可补齐 LLVM、JDK 21、CMake 和 Ninja。Windows x64 上，在 MSYS2 的 UCRT64 终端执行 `pacman -S --needed mingw-w64-ucrt-x86_64-gcc`，将该安装的 `ucrt64\bin` 加入 Windows 用户 `PATH`，供 Go race detector 和 C/C++ 构建使用。Rust 的 MSVC 工具链还需要 Visual Studio Build Tools 的 C++ 工作负载和 Windows SDK。 |
+
+## 安装和打开
+
+macOS 或 Linux：
 
 ```bash
-cd vscode-dev-config
 bash scripts/setup.sh
 bash scripts/open.sh
 ```
 
-也可以在 VS Code 中打开 `polyglot.code-workspace`。请打开工作区文件，而不是只打开外层目录：语言相关设置分别属于各个项目根目录。
+Windows PowerShell：
 
-第一次打开时，允许自己创建的工作区运行工具；等待 CMake、Rust、Go 和 Java 索引结束。Python 使用 `templates/python/.venv/bin/python`。TypeScript 使用模板内安装的 TypeScript；如果弹出选择提示，选择工作区版本。
+```powershell
+py -3 scripts/dev.py setup
+py -3 scripts/dev.py open
+```
 
-## 已配置的能力
+默认安装系统及语言配套工具、VS Code 推荐扩展和字体，并准备六个模板。APT 可能要求 `sudo`，WinGet 可能显示安装器的确认提示。也可以组合使用 `--tools`、`--extensions`、`--fonts` 和 `--projects` 运行选定步骤。
 
-| 语言 | 语义与检查 | 构建 / 包管理 | 调试 | 测试 |
-| --- | --- | --- | --- | --- |
-| C17 / C++20 | clangd、clang-format、clang-tidy、真实编译数据库 | CMake Presets + Ninja | CodeLLDB | CTest；额外提供 ASan/UBSan 任务 |
-| Rust 2024 | rust-analyzer、Clippy、rustfmt、宏展开、内联提示 | Cargo | CodeLLDB；自动查找 Cargo 产物 | cargo test；编辑器 CodeLens |
-| Go | gopls、goimports、staticcheck、go vet | Go Modules | Delve | Go Test Explorer；race detector、覆盖率 |
-| TS / JS | 工作区 TypeScript、严格类型检查、JS 的 JSDoc 检查、ESLint、Prettier | Node.js + npm lockfile | VS Code 内置 Node 调试器、源映射 | Vitest Test Explorer、V8 覆盖率 |
-| Python 3.12 | Pylance strict、Ruff、Pyright CLI | uv + 项目独立 `.venv` | debugpy | pytest Test Explorer |
-| Java 21 | Java 扩展包、重构、自动导入、Eclipse 格式化、Spotless | Maven；支持导入已有 Gradle Wrapper 项目 | Java Debugger、远程 JVM、Hot Code Replace | JUnit 5 + Java Test Runner |
+`open` 会重新探测本机工具，并用 `.local/polyglot.code-workspace` 打开六个项目。该文件保存当前机器的工具路径，随仓库移动后由脚本重新生成。也可直接在 VS Code 打开仓库根目录的 `polyglot.code-workspace`，使用 VS Code 已能从 `PATH` 找到的工具。首次打开时信任自己的工作区，等待扩展完成索引。
 
-编辑器与命令行检查使用同一套项目规则。Python 的类型诊断由 Pylance 展示，Pyright 用于命令行验收；没有同时启用两个 Python 类型语言服务器。C/C++ 只使用 clangd 作为语义提供者，CodeLLDB 负责调试。
+截至本版本，仓库包含 JetBrains Mono 2.304 的 Regular、Bold、Italic 和 Bold Italic 四个字重样式及其 SIL OFL 许可证。安装脚本从仓库复制字体到当前用户的字体目录，Windows 同时将字体注册到当前用户。若 VS Code 已在运行，重新启动即可刷新字体列表。 [上游版本](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304) · [许可证](fonts/JetBrainsMono/OFL.txt)
 
-这里没有把已有 TypeScript 预览扩展卸载；此工作区关闭实验性 tsgo，使用有 lockfile 的项目 TypeScript，减少正式编译与编辑器类型诊断不一致的问题。
+## 开发功能
 
-## 常用操作
+| 语言 | 语义与检查 | 构建 / 包管理 | 调试和测试 |
+| --- | --- | --- | --- |
+| C17 / C++20 | clangd、clang-format、clang-tidy、CMake 编译数据库 | CMake Presets + Ninja | CodeLLDB、CTest。macOS 和 Linux 还提供 ASan/UBSan 预设。 |
+| Rust 2024 | rust-analyzer、Clippy、rustfmt | Cargo | CodeLLDB 自动查找 Cargo 产物，`cargo test` 和 CodeLens。 |
+| Go | gopls、goimports、staticcheck、go vet | Go Modules | Delve、Go Test Explorer、race detector 和覆盖率。 |
+| TS / JS | 工作区 TypeScript、严格类型检查、ESLint、Prettier | Node.js + npm lockfile | 内置 Node 调试器、Vitest Test Explorer 和 V8 覆盖率。 |
+| Python 3.12 | Pylance strict、Ruff、Pyright CLI | uv + 项目独立 `.venv` | debugpy、pytest Test Explorer。 |
+| Java 21 | Java 扩展包、Eclipse 格式化、Spotless | Maven，支持导入已有 Gradle Wrapper 项目 | Java Debugger、远程 JVM、Hot Code Replace 和 JUnit 5。 |
 
-- `F5`：选择对应语言的调试配置；在源文件左侧设置断点。
-- `Cmd+Shift+B`：选择项目的默认构建任务。
-- `Cmd+Shift+P` → `Tasks: Run Test Task`：运行测试任务。
-- 左侧 Testing 面板：运行或调试 CTest、Go、Vitest、pytest、JUnit 测试。Rust 的测试入口为 CodeLens 和 `Rust: test` 任务。
-- 保存文件：执行格式化和该语言的修复 / 导入整理。自动保存关闭，避免检查与修改不断触发。
-- `F2` 重命名、`F12` 跳转定义、`Shift+F12` 引用、`Cmd+.` 快速修复、`Cmd+P` 文件搜索、`Cmd+Shift+O` 文件结构。
+- `F5` 选择调试配置，可在源文件边栏设置断点。
+- `Cmd+Shift+B`（macOS）或 `Ctrl+Shift+B`（Windows/Linux）运行默认构建。也可在命令面板执行 `Tasks: Run Test Task`。
+- Testing 面板可运行和调试 CTest、Go、Vitest、pytest 和 JUnit 测试。Rust 使用 CodeLens 或 `Rust: test` 任务。
+- 保存时按语言配置格式化和修复。`F2` 重命名，`F12` 跳转到定义，`Shift+F12` 查找引用。
+- 如需 JetBrains 风格的 macOS 快捷键，通过 `Preferences: Open Keyboard Shortcuts (JSON)` 合并可选的映射。 [macOS 快捷键](config/keybindings.jetbrains-macos.json)
 
-`config/keybindings.jetbrains-macos.json` 是可选的 JetBrains 风格映射，例如 `Alt+Enter`、`Shift+F6`、`Cmd+B`。VS Code 不支持项目级快捷键，因而没有自动改写你的全局快捷键。需要时使用命令面板 `Preferences: Open Keyboard Shortcuts (JSON)`，合并这份数组中的条目。JetBrains 的双击 Shift 没有用普通 VS Code 快捷键强行模拟；文件搜索使用 `Cmd+P`，命令搜索使用 `Cmd+Shift+A`。
-
-## 新建自己的项目
+## 创建独立项目
 
 ```bash
 python3 scripts/new-project.py rust ../my-rust-app
-python3 scripts/new-project.py c-cpp ../my-cpp-app
-python3 scripts/new-project.py go ../my-go-app
-python3 scripts/new-project.py ts-js ../my-node-app
-python3 scripts/new-project.py python ../my-python-app
-python3 scripts/new-project.py java ../my-java-app
+python3 scripts/new-project.py ts-js ../my-web-app
 ```
 
-目标目录必须不存在。脚本复制源代码、配置、lockfile 和 `.vscode`，跳过构建产物、虚拟环境和下载缓存；不会向已有项目覆盖文件。单独打开复制出的项目也会带有统一设置。
+Windows 使用 `py -3 scripts/new-project.py` 加相同参数。语言可选 `c-cpp`、`rust`、`go`、`ts-js`、`python`、`java`，目标目录必须尚未创建。复制的项目带有自己的 `.vscode` 和 lockfile，可以独立打开。相应的工具需要在新项目的 VS Code `PATH` 上可用。
 
-在新项目中准备依赖：
-
-| 项目 | 第一次执行 |
+| 项目 | 首次执行 |
 | --- | --- |
 | C/C++ | `cmake --preset debug` |
 | Rust | `cargo build --locked` |
-| Go | `go mod tidy` |
+| Go | `go mod tidy`。可用 `go install` 安装 `gopls`、`dlv`、`goimports` 和 `staticcheck`。 |
 | TS/JS | `npm ci` |
 | Python | `uv sync --locked` |
 | Java | `mvn verify` |
 
-新 Go 项目应修改 `go.mod` 中的 `example.com/go-starter`。Java 应修改 Maven 坐标和包名；Rust 修改包名后也要同步 `launch.json` 中的 Cargo 过滤条件。TS/JS 修改 `package.json` 的项目名。
+新项目可以修改包名和项目名。Rust 的 Cargo 包名还出现在 `.vscode/launch.json` 的产物过滤条件中。Java 调试配置中的 `mainClass` 和 `projectName` 应与修改后的项目匹配。
 
-编译器和工具路径根据当前机器生成；复制出的项目仍引用本配置目录下的 Go 工具。移动本目录、换电脑或升级 JDK/LLVM 后，重新运行 `python3 scripts/configure.py`，再复制模板。若应用到已有工程，请先阅读并合并对应配置，保留该工程自己的构建与测试规则。
-
-## 安装、更新与验收
+## 检查与维护
 
 ```bash
-bash scripts/setup.sh                 # 全部安装和初始化
-bash scripts/setup.sh --tools         # 只补齐工具并刷新路径
-bash scripts/setup.sh --extensions    # 只安装推荐扩展并刷新路径
-bash scripts/setup.sh --projects      # 只准备模板依赖并刷新路径
-bash scripts/doctor.sh                # 保存工具版本，检查缺项
-bash scripts/verify.sh                # 六类语言全部验收
-bash scripts/verify.sh python         # 也可指定 c-cpp/rust/go/ts-js/python/java
+bash scripts/doctor.sh
+bash scripts/verify.sh
+bash scripts/verify.sh python
+python3 scripts/configure.py
 ```
 
-模板已包含经过验收的 npm / uv / Cargo lockfile；`--projects` 按 lockfile 安装，不自动升级 TS/JS 和 Python 项目依赖。TypeScript 固定为 6.0.3，与 `typescript-eslint` 的支持范围匹配。日常安装 TS/JS 用 `npm ci`，Python 用 `uv sync --locked`，Rust 用 `cargo build --locked`。Go 工具安装时解析 `@latest`，实际版本由 `doctor.sh` 记录。Java 构建插件和 JUnit 版本在 `pom.xml` 中固定。
+Windows 使用 `py -3 scripts/dev.py doctor`、`py -3 scripts/dev.py verify [语言]` 和 `py -3 scripts/configure.py`。验收脚本运行实际的编译、静态检查和测试，报告保存在 `.local/reports/`。CMake 的编译数据库位于 `templates/c-cpp/build/debug/compile_commands.json`。迁移过含有旧构建缓存的目录时，可在 C/C++ 项目中运行 `cmake --fresh --preset debug`，Python 的 `.venv` 可由 `uv sync --locked` 重新创建。
 
-验收日志位于 `.local/reports/verification.txt`。它验证编译、类型检查、格式、静态分析和真实测试，不等同于自动点击验证所有编辑器功能。首次使用时可以在各语言的 `main` 中设置断点并按 `F5`，检查 Variables / Watch / Call Stack；测试调试入口见各项目 `launch.json`。
+- 编辑 `config/settings.json` 或 `config/languages/*.json` 后运行 `configure.py`，同步根配置、六个模板和工作区。任务与调试设置可直接编辑各模板的 `.vscode/tasks.json` 和 `.vscode/launch.json`。
+- 命令 `code` 不在 `PATH` 时，可将 `CODE_BIN` 设为 VS Code CLI 的实际位置。有多个 JDK 时，可通过 `JAVA_HOME` 指定用于项目和 Maven 的 JDK 21，Java 扩展使用自带运行时启动语言服务器。
+- Python 扩展曾保存过旧解释器时，执行 `Python: Select Interpreter`，选择 `.venv/bin/python`（macOS/Linux）或 `.venv/Scripts/python.exe`（Windows）。
+- 最新版 VS Code 可通过 `TypeScript: Select TypeScript Version` 选择工作区版本。C/C++ 使用 clangd 提供语义检查，如同时启用 Microsoft C/C++ 扩展，可在此工作区禁用其 IntelliSense。
 
-## 目录
-
-```text
-vscode-dev-config/
-  polyglot.code-workspace      # 主入口
-  config/
-    settings.json             # 统一体验
-    extensions.json           # 扩展清单
-    languages/                # 每种语言的设置来源
-    keybindings.jetbrains-macos.json
-  scripts/                    # 安装、生成、创建项目与验收
-  templates/                  # 六个完整的示例工程
-  .local/                     # 工具、缓存、版本与验收记录，忽略提交
-```
-
-需要长期修改时，编辑 `config/settings.json` 或 `config/languages/*.json`，然后运行 `configure.py`。生成的 `settings.json` 会被重建；修改任务和调试配置可以直接编辑模板内的 `tasks.json` 和 `launch.json`。
-
-## 使用边界和排错
-
-- VS Code 的语义能力由各语言服务器提供。复杂跨语言重构、IntelliJ 的框架模型、CLion 的全部分析功能和 PyCharm 的部分专业工具并不会因为安装扩展就完全相同。此套配置覆盖日常编辑、诊断、构建、测试与调试。
-- Java 的 Gradle 支持针对已有项目的 `./gradlew`；此套 Java 示例采用 Maven。没有额外安装一个全局 Gradle 版本，也没有生成未验证的 Gradle 示例。
-- C/C++ 编译器采用 Xcode 的 Apple Clang，clangd/clang-format/clang-tidy 采用 Homebrew LLVM。`build/debug/compile_commands.json` 由 CMake 生成；不要手写头文件搜索路径。切换到其他编译目录时，同步 clangd 的 `--compile-commands-dir`。
-- 如果已有 C/C++ 扩展 `ms-vscode.cpptools`，在本工作区禁用其 IntelliSense，避免与 clangd 同时给出语义诊断。当前机器没有安装该扩展。
-- 如果 Python 选中了旧解释器，用 `Python: Select Interpreter` 选择 `.venv/bin/python`，并重新发现测试。
-- 如果 Java 没索引，先运行 `doctor.sh` 检查 JDK，再执行 `Java: Clean Java Language Server Workspace`。项目 JDK 与语言服务器 JDK 均在生成配置中明确指定。
-- 如果终端找不到 Go 工具，重新打开工作区或新建终端；`go.alternateTools` 也配置了绝对路径。不要依赖桌面启动的 VS Code 恰好继承 shell 的 PATH。
-- Rust 已安装的工具链保持不变；脚本只补齐组件。生产工程建议自行固定 `rust-toolchain.toml`，根据实际 MSRV 选版本。
-- 自动安装依赖当前机器已有 Homebrew、Xcode、Rust、Go、Node.js、uv 和 Python；迁移至空白机器时，先安装这些基础工具。此套脚本会补齐 LLVM、JDK 21、Maven 和语言配套工具。
-
-## 官方参考
-
-- [VS Code 多根工作区](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces)
-- [CMake Tools 文档](https://github.com/microsoft/vscode-cmake-tools/tree/main/docs)
-- [clangd 项目设置](https://clangd.llvm.org/installation#project-setup)
-- [CodeLLDB 手册](https://github.com/vadimcn/codelldb/blob/master/MANUAL.md)
-- [rust-analyzer 配置](https://rust-analyzer.github.io/book/configuration.html)
-- [VS Code Go 文档](https://github.com/golang/vscode-go/tree/master/docs)
-- [VS Code Node.js 调试](https://code.visualstudio.com/docs/nodejs/nodejs-debugging)
-- [Vitest 编辑器集成](https://vitest.dev/guide/ide)
-- [uv 项目工作流](https://docs.astral.sh/uv/guides/projects/)
-- [Ruff 编辑器配置](https://docs.astral.sh/ruff/editors/settings/)
-- [VS Code Java](https://code.visualstudio.com/docs/languages/java)
+[VS Code 多根工作区](https://code.visualstudio.com/docs/editing/workspaces/multi-root-workspaces) · [CMake Tools](https://github.com/microsoft/vscode-cmake-tools/tree/main/docs) · [clangd](https://clangd.llvm.org/installation#project-setup) · [VS Code Go](https://github.com/golang/vscode-go/tree/master/docs) · [uv 项目工作流](https://docs.astral.sh/uv/guides/projects/) · [VS Code Java](https://code.visualstudio.com/docs/languages/java)

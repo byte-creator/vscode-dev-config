@@ -12,23 +12,16 @@
         "."
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
-          "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
-          "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
-          "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
-          "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
-          "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
-          "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
-          "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
-        }
+        "cwd": "${workspaceFolder}"
       },
       "group": {
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": "$go"
+      "problemMatcher": "$go",
+      "windows": {
+        "type": "shell"
+      }
     },
     {
       "label": "Go: test",
@@ -41,20 +34,13 @@
         "./..."
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
-          "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
-          "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
-          "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
-          "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
-          "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
-          "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
-          "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
-        }
+        "cwd": "${workspaceFolder}"
       },
       "group": "test",
-      "problemMatcher": "$go"
+      "problemMatcher": "$go",
+      "windows": {
+        "type": "shell"
+      }
     },
     {
       "label": "Go: vet",
@@ -65,39 +51,22 @@
         "./..."
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
-          "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
-          "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
-          "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
-          "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
-          "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
-          "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
-          "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
-        }
+        "cwd": "${workspaceFolder}"
       },
-      "problemMatcher": "$go"
+      "problemMatcher": "$go",
+      "windows": {
+        "type": "shell"
+      }
     },
     {
       "label": "Go: staticcheck",
-      "type": "process",
+      "type": "shell",
       "command": "staticcheck",
       "args": [
         "./..."
       ],
       "options": {
-        "cwd": "${workspaceFolder}",
-        "env": {
-          "PATH": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home/bin:/Users/freeforge/Documents/vscode-dev-config/.local/bin:/opt/homebrew/opt/llvm/bin:/Users/freeforge/.cargo/bin:/usr/local/go/bin:/opt/homebrew/opt/node@24/bin:/opt/homebrew/bin:${env:PATH}",
-          "GOPATH": "/Users/freeforge/Documents/vscode-dev-config/.local/go",
-          "GOCACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/go-build",
-          "STATICCHECK_CACHE": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/staticcheck",
-          "UV_CACHE_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/uv",
-          "npm_config_cache": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/npm",
-          "CARGO_TARGET_DIR": "/Users/freeforge/Documents/vscode-dev-config/.local/cache/cargo-target",
-          "JAVA_HOME": "/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
-        }
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": "$go"
     }

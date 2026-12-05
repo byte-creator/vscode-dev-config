@@ -8,9 +8,6 @@
       "binaryDir": "${sourceDir}/build/debug",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
-        "CMAKE_C_COMPILER": "/usr/bin/clang",
-        "CMAKE_CXX_COMPILER": "/usr/bin/clang++",
-        "CMAKE_OSX_SYSROOT": "macosx",
         "CMAKE_EXPORT_COMPILE_COMMANDS": true,
         "BUILD_TESTING": true
       }
@@ -25,6 +22,7 @@
       "name": "asan",
       "inherits": "debug",
       "binaryDir": "${sourceDir}/build/asan",
+      "condition": {"type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows"},
       "cacheVariables": {"ENABLE_SANITIZERS": true}
     }
   ],

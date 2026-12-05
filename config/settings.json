@@ -1,5 +1,5 @@
 {
-  "editor.fontFamily": "'JetBrains Mono', Menlo, Monaco, monospace",
+  "editor.fontFamily": "'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace",
   "editor.fontLigatures": true,
   "editor.formatOnSave": true,
   "editor.formatOnPaste": false,

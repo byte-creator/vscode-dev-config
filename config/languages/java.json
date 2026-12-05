@@ -8,7 +8,7 @@
   "java.import.gradle.enabled": true,
   "java.saveActions.organizeImports": true,
   "java.format.enabled": true,
-  "java.format.settings.url": "${workspaceFolder}/config/eclipse-formatter.xml",
+  "java.format.settings.url": "config/eclipse-formatter.xml",
   "java.format.settings.profile": "Polyglot",
   "java.debug.settings.hotCodeReplace": "auto",
   "[java]": {
